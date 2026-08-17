@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Avengers: Doomsday Watchlist</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --background: #070707;
+            --background-secondary: #101010;
+            --card: #151515;
+            --card-hover: #1d1d1d;
+            --border: #2b2b2b;
+
+            --red: #a91f26;
+            --red-light: #d33b43;
+
+            --gold: #74510b;
+            --gold-light: #a9780d;
+
+            --text: #ffffff;
+            --text-secondary: #a5a5a5;
+            --text-muted: #6f6f6f;
+        }
+
+        body {
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(130, 20, 25, 0.32) 0%,
+                    rgba(25, 10, 10, 0.2) 25%,
+                    var(--background) 60%
+                );
+
+            color: var(--text);
+        }
+
+        .container {
+            width: min(1200px, 94%);
+            margin: 0 auto;
+            padding: 50px 0 80px;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            font-size: clamp(42px, 8vw, 86px);
+            line-height: 0.9;
+            letter-spacing: -3px;
+        }
+
+        h1 span {
+            color: var(--red-light);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            margin: 20px auto 0;
+            max-width: 650px;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           STATS
+        ===================================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* =====================================
+           PROGRESS
+        ===================================== */
+
+        .progress-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .progress-title {
+            font-weight: 700;
+        }
+
+        #progressText {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .progress-background {
+            height: 12px;
+            border-radius: 999px;
+            background: #292929;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #741016,
+                    var(--red-light),
+                    var(--gold)
+                );
+
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* =====================================
+           COMPLETE MESSAGE
+        ===================================== */
+
+        .complete-message {
+            display: none;
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 28px;
+            border: 1px solid rgba(199, 163, 91, 0.4);
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(169, 31, 38, 0.25),
+                    rgba(199, 163, 91, 0.12)
+                );
+        }
+
+        .complete-message h2 {
+            margin-bottom: 7px;
+        }
+
+        .complete-message p {
+            color: var(--text-secondary);
+        }
+
+        /* =====================================
+           CONTROLS
+        ===================================== */
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+        }
+
+        input[type="search"],
+        input[type="text"],
+        select {
+            background: #141414;
+            color: white;
+            border: 1px solid #333333;
+            border-radius: 10px;
+            padding: 12px 14px;
+            outline: none;
+        }
+
+        input[type="search"] {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--red-light);
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .secondary-button {
+            background: #222222;
+            color: white;
+            border: 1px solid #3d3d3d;
+        }
+
+        .danger-button {
+            background: transparent;
+            color: #e16a70;
+            border: 1px solid #64282b;
+        }
+
+        /* =====================================
+           PHASE
+        ===================================== */
+
+        .phase {
+            margin-bottom: 55px;
+        }
+
+        .phase-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #292929;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .phase-number {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+
+        .phase h2 {
+            font-size: clamp(28px, 5vw, 40px);
+        }
+
+        .phase-count {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* =====================================
+           CATEGORY
+        ===================================== */
+
+        .category {
+            margin-bottom: 32px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .category-header h3 {
+            font-size: 17px;
+        }
+
+        .category-line {
+            height: 1px;
+            background: #272727;
+            flex: 1;
+        }
+
+        /* =====================================
+           WATCH GRID
+        ===================================== */
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(275px, 1fr));
+
+            gap: 11px;
+        }
+
+        .watch-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 15px;
+
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .watch-item:hover {
+            background: var(--card-hover);
+            border-color: #404040;
+            transform: translateY(-2px);
+        }
+
+        .watch-item.watched {
+            background: rgba(127, 24, 30, 0.16);
+            border-color: rgba(193, 49, 57, 0.45);
+        }
+
+        /* =====================================
+           CUSTOM CHECKBOX
+        ===================================== */
+
+        .checkbox {
+            width: 23px;
+            height: 23px;
+            min-width: 23px;
+
+            border: 2px solid #5e5e5e;
+            border-radius: 6px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            transition: 0.2s;
+        }
+
+        .watched .checkbox {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .checkbox::after {
+            content: "";
+            display: none;
+
+            width: 5px;
+            height: 10px;
+
+            border: solid white;
+            border-width: 0 2px 2px 0;
+
+            transform: rotate(45deg);
+            margin-top: -2px;
+        }
+
+        .watched .checkbox::after {
+            display: block;
+        }
+
+        /* =====================================
+           ITEM INFORMATION
+        ===================================== */
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .title-name {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .watched .title-name {
+            color: #777777;
+            text-decoration: line-through;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .year {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .badge {
+            border-radius: 999px;
+            padding: 3px 7px;
+            font-size: 9px;
+            line-height: 1;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .badge-movie {
+            background: rgba(183, 34, 42, 0.18);
+            color: #812d31;
+        }
+
+        .badge-tv {
+            background: rgba(70, 111, 180, 0.18);
+            color: #8db3ed;
+        }
+
+        .badge-special {
+            background: rgba(199, 163, 91, 0.16);
+            color: var(--gold-light);
+        }
+
+        .badge-xmen {
+            background: rgba(114, 74, 166, 0.2);
+            color: #c3a2ef;
+        }
+
+        .badge-adjacent {
+            background: rgba(120, 120, 120, 0.18);
+            color: #bbbbbb;
+        }
+
+        /* =====================================
+           ADD CUSTOM TITLE
+        ===================================== */
+
+        .add-card {
+            margin-top: 50px;
+            padding: 22px;
+            border-radius: 17px;
+            background: var(--background-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .add-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .add-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .add-form input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .add-button {
+            background: var(--red);
+            color: white;
+        }
+
+        /* =====================================
+           EMPTY
+        ===================================== */
+
+        #emptyState {
+            display: none;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            margin-top: 60px;
+            color: #555555;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding-top: 30px;
+            }
+
+            .watch-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls > * {
+                width: 100%;
+            }
+
+            .phase-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .progress-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header>
+
+        <div class="eyebrow">
+            The Road To
+        </div>
+
+        <h1>
+            Avengers:<br>
+            <span>Doomsday</span>
+        </h1>
+
+        <p class="subtitle">
+            Track your MCU, Marvel Television, X-Men,
+            Deadpool and Multiverse watch progress before
+            Avengers: Doomsday and Avengers: Secret Wars.
+        </p>
+
+    </header>
+
+
+    <!-- =====================================
+         STATS
+    ====================================== -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div
+                class="stat-number"
+                id="totalCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Total
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div
+                class="stat-number"
+                id="watchedCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Watched
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div
+                class="stat-number"
+                id="remainingCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Remaining
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div
+                class="stat-number"
+                id="percentageCount"
+            >
+                0%
+            </div>
+
+            <div class="stat-label">
+                Complete
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         PROGRESS
+    ====================================== -->
+
+    <div class="progress-card">
+
+        <div class="progress-top">
+
+            <span class="progress-title">
+                Doomsday Preparation
+            </span>
+
+            <span id="progressText">
+                0 / 0 watched
+            </span>
+
+        </div>
+
+        <div class="progress-background">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="completeMessage"
+        class="complete-message"
+    >
+
+        <h2>
+            ✓ You're ready for Doomsday.
+        </h2>
+
+        <p>
+            You completed the entire Marvel watchlist.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         FILTERS
+    ====================================== -->
+
+    <div class="controls">
+
+        <input
+            id="search"
+            type="search"
+            placeholder="Search Marvel movies or shows..."
+        >
+
+
+        <select id="phaseFilter">
+
+            <option value="all">
+                All Phases
+            </option>
+
+            <option value="Phase 1">
+                Phase 1
+            </option>
+
+            <option value="Phase 2">
+                Phase 2
+            </option>
+
+            <option value="Phase 3">
+                Phase 3
+            </option>
+
+            <option value="Phase 4">
+                Phase 4
+            </option>
+
+            <option value="Phase 5">
+                Phase 5
+            </option>
+
+            <option value="Phase 6">
+                Phase 6
+            </option>
+
+            <option value="X-Men Animation">
+                X-Men Animation
+            </option>
+
+            <option value="Multiverse">
+                Other Multiverse
+            </option>
+
+        </select>
+
+
+        <select id="typeFilter">
+
+            <option value="all">
+                Movies + TV + Specials
+            </option>
+
+            <option value="Movie">
+                Movies
+            </option>
+
+            <option value="TV">
+                TV Shows
+            </option>
+
+            <option value="Special">
+                Specials
+            </option>
+
+        </select>
+
+
+        <select id="watchFilter">
+
+            <option value="all">
+                All Titles
+            </option>
+
+            <option value="unwatched">
+                Not Watched
+            </option>
+
+            <option value="watched">
+                Watched
+            </option>
+
+        </select>
+
+
+        <button
+            class="secondary-button"
+            onclick="markAllWatched()"
+        >
+            Check All
+        </button>
+
+
+        <button
+            class="danger-button"
+            onclick="resetWatchlist()"
+        >
+            Reset
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         WATCHLIST
+    ====================================== -->
+
+    <main id="watchlist"></main>
+
+    <div id="emptyState">
+        No titles match your current filters.
+    </div>
+
+
+    <!-- =====================================
+         ADD CUSTOM TITLE
+    ====================================== -->
+
+    <div class="add-card">
+
+        <h3>
+            Add Something Else
+        </h3>
+
+        <div class="add-form">
+
+            <input
+                id="newTitle"
+                type="text"
+                placeholder="Movie or TV show..."
+            >
+
+            <input
+                id="newYear"
+                type="text"
+                maxlength="4"
+                placeholder="Year"
+            >
+
+
+            <select id="newType">
+
+                <option value="Movie">
+                    Movie
+                </option>
+
+                <option value="TV">
+                    TV Show
+                </option>
+
+                <option value="Special">
+                    Special
+                </option>
+
+            </select>
+
+
+            <select id="newPhase">
+
+                <option value="Phase 1">
+                    Phase 1
+                </option>
+
+                <option value="Phase 2">
+                    Phase 2
+                </option>
+
+                <option value="Phase 3">
+                    Phase 3
+                </option>
+
+                <option value="Phase 4">
+                    Phase 4
+                </option>
+
+                <option value="Phase 5">
+                    Phase 5
+                </option>
+
+                <option value="Phase 6">
+                    Phase 6
+                </option>
+
+                <option value="X-Men Animation">
+                    X-Men Animation
+                </option>
+
+                <option value="Multiverse">
+                    Other Multiverse
+                </option>
+
+            </select>
+
+
+            <button
+                class="add-button"
+                onclick="addTitle()"
+            >
+                + Add
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        Marvel / MCU / X-Men Personal Watch Tracker
+    </footer>
+
+</div>
+
+
+<script>
+
+    /*
+    =========================================================
+    COMPLETE MARVEL WATCHLIST
+    =========================================================
+    */
+
+    const defaultTitles = [
+
+        /*
+        =====================================================
+        PHASE 1
+        =====================================================
+        */
+
+        {
+            title: "Iron Man",
+            year: "2008",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "MCU"
+        },
+
+        {
+            title: "The Incredible Hulk",
+            year: "2008",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "MCU"
+        },
+
+        {
+            title: "Iron Man 2",
+            year: "2010",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "MCU"
+        },
+
+        {
+            title: "Thor",
+            year: "2011",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "MCU"
+        },
+
+        {
+            title: "Captain America: The First Avenger",
+            year: "2011",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "MCU"
+        },
+
+        {
+            title: "The Avengers",
+            year: "2012",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "MCU"
+        },
+
+
+        /*
+        =====================================================
+        PHASE 1 ERA — X-MEN
+        =====================================================
+        */
+
+        {
+            title: "X-Men",
+            year: "2000",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "X2: X-Men United",
+            year: "2003",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "X-Men: The Last Stand",
+            year: "2006",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "X-Men Origins: Wolverine",
+            year: "2009",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "X-Men: First Class",
+            year: "2011",
+            type: "Movie",
+            phase: "Phase 1",
+            category: "X-Men Universe"
+        },
+
+
+        /*
+        =====================================================
+        PHASE 2
+        =====================================================
+        */
+
+        {
+            title: "Iron Man 3",
+            year: "2013",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "MCU"
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 1",
+            year: "2013",
+            type: "TV",
+            phase: "Phase 2",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Thor: The Dark World",
+            year: "2013",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "MCU"
+        },
+
+        {
+            title: "Captain America: The Winter Soldier",
+            year: "2014",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "MCU"
+        },
+
+        {
+            title: "The Wolverine",
+            year: "2013",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "X-Men: Days of Future Past",
+            year: "2014",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "Guardians of the Galaxy",
+            year: "2014",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "MCU"
+        },
+
+        {
+            title: "Agent Carter — Season 1",
+            year: "2015",
+            type: "TV",
+            phase: "Phase 2",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 2",
+            year: "2014",
+            type: "TV",
+            phase: "Phase 2",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Daredevil — Season 1",
+            year: "2015",
+            type: "TV",
+            phase: "Phase 2",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Jessica Jones — Season 1",
+            year: "2015",
+            type: "TV",
+            phase: "Phase 2",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Avengers: Age of Ultron",
+            year: "2015",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "MCU"
+        },
+
+        {
+            title: "Ant-Man",
+            year: "2015",
+            type: "Movie",
+            phase: "Phase 2",
+            category: "MCU"
+        },
+
+        {
+            title: "Agent Carter — Season 2",
+            year: "2016",
+            type: "TV",
+            phase: "Phase 2",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+
+        /*
+        =====================================================
+        PHASE 3
+        =====================================================
+        */
+
+        {
+            title: "Daredevil — Season 2",
+            year: "2016",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Luke Cage — Season 1",
+            year: "2016",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Iron Fist — Season 1",
+            year: "2017",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "The Defenders",
+            year: "2017",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Captain America: Civil War",
+            year: "2016",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "MCU"
+        },
+
+        {
+            title: "Deadpool",
+            year: "2016",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "X-Men / Deadpool"
+        },
+
+        {
+            title: "X-Men: Apocalypse",
+            year: "2016",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "X-Men / Deadpool"
+        },
+
+        {
+            title: "Doctor Strange",
+            year: "2016",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "MCU"
+        },
+
+        {
+            title: "Guardians of the Galaxy Vol. 2",
+            year: "2017",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "MCU"
+        },
+
+        {
+            title: "Logan",
+            year: "2017",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "X-Men / Deadpool"
+        },
+
+        {
+            title: "Spider-Man: Homecoming",
+            year: "2017",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "MCU"
+        },
+
+        {
+            title: "The Punisher — Season 1",
+            year: "2017",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Jessica Jones — Season 2",
+            year: "2018",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Luke Cage — Season 2",
+            year: "2018",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Iron Fist — Season 2",
+            year: "2018",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Daredevil — Season 3",
+            year: "2018",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Thor: Ragnarok",
+            year: "2017",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "MCU"
+        },
+
+        {
+            title: "Black Panther",
+            year: "2018",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "MCU"
+        },
+
+        {
+            title: "Deadpool 2",
+            year: "2018",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "X-Men / Deadpool"
+        },
+
+        {
+            title: "The Punisher — Season 2",
+            year: "2019",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "Jessica Jones — Season 3",
+            year: "2019",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Defenders Saga"
+        },
+
+        {
+            title: "X-Men: Dark Phoenix",
+            year: "2019",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "X-Men / Deadpool"
+        },
+
+
+        /*
+        =====================================================
+        MCU-ADJACENT MARVEL TELEVISION
+        =====================================================
+        */
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 3",
+            year: "2015",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 4",
+            year: "2016",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D.: Slingshot",
+            year: "2016",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 5",
+            year: "2017",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 6",
+            year: "2019",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Agents of S.H.I.E.L.D. — Season 7",
+            year: "2020",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Inhumans — Season 1",
+            year: "2017",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Runaways — Season 1",
+            year: "2017",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Runaways — Season 2",
+            year: "2018",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Runaways — Season 3",
+            year: "2019",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Cloak & Dagger — Season 1",
+            year: "2018",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+        {
+            title: "Cloak & Dagger — Season 2",
+            year: "2019",
+            type: "TV",
+            phase: "Phase 3",
+            category: "Marvel Television",
+            adjacent: true
+        },
+
+
+        /*
+        =====================================================
+        INFINITY SAGA FINALE
+        =====================================================
+        */
+
+        {
+            title: "Avengers: Infinity War",
+            year: "2018",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "Infinity Saga Finale"
+        },
+
+        {
+            title: "Ant-Man and the Wasp",
+            year: "2018",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "Infinity Saga Finale"
+        },
+
+        {
+            title: "Captain Marvel",
+            year: "2019",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "Infinity Saga Finale"
+        },
+
+        {
+            title: "Avengers: Endgame",
+            year: "2019",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "Infinity Saga Finale"
+        },
+
+        {
+            title: "Spider-Man: Far From Home",
+            year: "2019",
+            type: "Movie",
+            phase: "Phase 3",
+            category: "Infinity Saga Finale"
+        },
+
+
+        /*
+        =====================================================
+        PHASE 4
+        =====================================================
+        */
+
+        {
+            title: "The New Mutants",
+            year: "2020",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "X-Men Universe"
+        },
+
+        {
+            title: "WandaVision",
+            year: "2021",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "The Falcon and the Winter Soldier",
+            year: "2021",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Loki — Season 1",
+            year: "2021",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Black Widow",
+            year: "2021",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "What If...? — Season 1",
+            year: "2021",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Shang-Chi and the Legend of the Ten Rings",
+            year: "2021",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Eternals",
+            year: "2021",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Hawkeye",
+            year: "2021",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Spider-Man: No Way Home",
+            year: "2021",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Moon Knight",
+            year: "2022",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Doctor Strange in the Multiverse of Madness",
+            year: "2022",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Ms. Marvel",
+            year: "2022",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Thor: Love and Thunder",
+            year: "2022",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "I Am Groot — Season 1",
+            year: "2022",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "She-Hulk: Attorney at Law",
+            year: "2022",
+            type: "TV",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Werewolf by Night",
+            year: "2022",
+            type: "Special",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "Black Panther: Wakanda Forever",
+            year: "2022",
+            type: "Movie",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+        {
+            title: "The Guardians of the Galaxy Holiday Special",
+            year: "2022",
+            type: "Special",
+            phase: "Phase 4",
+            category: "MCU"
+        },
+
+
+        /*
+        =====================================================
+        PHASE 5
+        =====================================================
+        */
+
+        {
+            title: "Ant-Man and the Wasp: Quantumania",
+            year: "2023",
+            type: "Movie",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Guardians of the Galaxy Vol. 3",
+            year: "2023",
+            type: "Movie",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Secret Invasion",
+            year: "2023",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "I Am Groot — Season 2",
+            year: "2023",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Loki — Season 2",
+            year: "2023",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "The Marvels",
+            year: "2023",
+            type: "Movie",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "What If...? — Season 2",
+            year: "2023",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Echo",
+            year: "2024",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Deadpool & Wolverine",
+            year: "2024",
+            type: "Movie",
+            phase: "Phase 5",
+            category: "X-Men / Multiverse"
+        },
+
+        {
+            title: "Agatha All Along",
+            year: "2024",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "What If...? — Season 3",
+            year: "2024",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Daredevil: Born Again — Season 1",
+            year: "2025",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Captain America: Brave New World",
+            year: "2025",
+            type: "Movie",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Thunderbolts*",
+            year: "2025",
+            type: "Movie",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+        {
+            title: "Ironheart",
+            year: "2025",
+            type: "TV",
+            phase: "Phase 5",
+            category: "MCU"
+        },
+
+
+        /*
+        =====================================================
+        PHASE 6
+        =====================================================
+        */
+
+        {
+            title: "The Fantastic Four: First Steps",
+            year: "2025",
+            type: "Movie",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Eyes of Wakanda",
+            year: "2025",
+            type: "TV",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Marvel Zombies",
+            year: "2025",
+            type: "TV",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Wonder Man",
+            year: "2026",
+            type: "TV",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Daredevil: Born Again — Season 2",
+            year: "2026",
+            type: "TV",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "The Punisher: One Last Kill",
+            year: "2026",
+            type: "Special",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Spider-Man: Brand New Day",
+            year: "2026",
+            type: "Movie",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "VisionQuest",
+            year: "2026",
+            type: "TV",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Avengers: Doomsday",
+            year: "2026",
+            type: "Movie",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+        {
+            title: "Avengers: Secret Wars",
+            year: "2027",
+            type: "Movie",
+            phase: "Phase 6",
+            category: "MCU"
+        },
+
+
+        /*
+        =====================================================
+        X-MEN ANIMATION
+        =====================================================
+        */
+
+        {
+            title: "X-Men: The Animated Series — Season 1",
+            year: "1992",
+            type: "TV",
+            phase: "X-Men Animation",
+            category: "X-Men Animation"
+        },
+
+        {
+            title: "X-Men: The Animated Series — Season 2",
+            year: "1993",
+            type: "TV",
+            phase: "X-Men Animation",
+            category: "X-Men Animation"
+        },
+
+        {
+            title: "X-Men: The Animated Series — Season 3",
+            year: "1994",
+            type: "TV",
+            phase: "X-Men Animation",
+            category: "X-Men Animation"
+        },
+
+        {
+            title: "X-Men: The Animated Series — Season 4",
+            year: "1995",
+            type: "TV",
+            phase: "X-Men Animation",
+            category: "X-Men Animation"
+        },
+
+        {
+            title: "X-Men: The Animated Series — Season 5",
+            year: "1996",
+            type: "TV",
+            phase: "X-Men Animation",
+            category: "X-Men Animation"
+        },
+
+        {
+            title: "X-Men '97 — Season 1",
+            year: "2024",
+            type: "TV",
+            phase: "X-Men Animation",
+            category: "X-Men Animation"
+        },
+
+
+        /*
+        =====================================================
+        OTHER MULTIVERSE
+        =====================================================
+        */
+
+        {
+            title: "Your Friendly Neighborhood Spider-Man — Season 1",
+            year: "2025",
+            type: "TV",
+            phase: "Multiverse",
+            category: "Other Multiverse"
+        }
+
+    ];
+
+
+    /*
+    =========================================================
+    LOCAL STORAGE
+    =========================================================
+    */
+
+    let storedTitles =
+        JSON.parse(
+            localStorage.getItem(
+                "doomsdayCompleteTitles"
+            )
+        );
+
+
+    let titles =
+        Array.isArray(storedTitles) &&
+        storedTitles.length > 0
+
+            ? storedTitles
+
+            : [...defaultTitles];
+
+
+    let watched =
+        JSON.parse(
+            localStorage.getItem(
+                "doomsdayCompleteWatched"
+            )
+        ) || {};
+
+
+    function saveData() {
+
+        localStorage.setItem(
+            "doomsdayCompleteTitles",
+            JSON.stringify(titles)
+        );
+
+        localStorage.setItem(
+            "doomsdayCompleteWatched",
+            JSON.stringify(watched)
+        );
+
+    }
+
+
+    /*
+    =========================================================
+    STABLE ID
+    =========================================================
+    */
+
+    function slugify(value) {
+
+        return value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(
+                /[\u0300-\u036f]/g,
+                ""
+            )
+            .replace(
+                /[^a-z0-9]+/g,
+                "-"
+            )
+            .replace(
+                /^-|-$/g,
+                ""
+            );
+
+    }
+
+
+    function getID(item) {
+
+        return slugify(
+            `${item.phase}-${item.title}-${item.year}-${item.type}`
+        );
+
+    }
+
+
+    /*
+    =========================================================
+    CHECK / UNCHECK
+    =========================================================
+    */
+
+    function toggleWatched(id) {
+
+        watched[id] =
+            !watched[id];
+
+        saveData();
+
+        render();
+
+    }
+
+
+    /*
+    =========================================================
+    BADGES
+    =========================================================
+    */
+
+    function typeBadge(item) {
+
+        let className =
+            "badge-movie";
+
+        if (
+            item.type === "TV"
+        ) {
+            className =
+                "badge-tv";
+        }
+
+        if (
+            item.type === "Special"
+        ) {
+            className =
+                "badge-special";
+        }
+
+
+        let html = `
+
+            <span
+                class="badge ${className}"
+            >
+                ${escapeHTML(item.type)}
+            </span>
+
+        `;
+
+
+        if (
+            item.category
+                .toLowerCase()
+                .includes("x-men")
+        ) {
+
+            html += `
+
+                <span
+                    class="badge badge-xmen"
+                >
+                    X-Men
+                </span>
+
+            `;
+
+        }
+
+
+        if (
+            item.adjacent
+        ) {
+
+            html += `
+
+                <span
+                    class="badge badge-adjacent"
+                >
+                    MCU Adjacent
+                </span>
+
+            `;
+
+        }
+
+
+        return html;
+
+    }
+
+
+    /*
+    =========================================================
+    RENDER
+    =========================================================
+    */
+
+    function render() {
+
+        const container =
+            document.getElementById(
+                "watchlist"
+            );
+
+
+        const searchValue =
+            document
+                .getElementById("search")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+        const phaseFilter =
+            document.getElementById(
+                "phaseFilter"
+            ).value;
+
+
+        const typeFilter =
+            document.getElementById(
+                "typeFilter"
+            ).value;
+
+
+        const watchFilter =
+            document.getElementById(
+                "watchFilter"
+            ).value;
+
+
+        container.innerHTML = "";
+
+
+        /*
+        ==========================================
+        DISPLAY ORDER
+        ==========================================
+        */
+
+        const phases = [
+
+            "Phase 1",
+            "Phase 2",
+            "Phase 3",
+            "Phase 4",
+            "Phase 5",
+            "Phase 6",
+            "X-Men Animation",
+            "Multiverse"
+
+        ];
+
+
+        let visibleItems = 0;
+
+
+        phases.forEach(
+            phaseName => {
+
+                /*
+                ==================================
+                FILTER ITEMS
+                ==================================
+                */
+
+                const phaseItems =
+                    titles.filter(
+                        item => {
+
+                            if (
+                                item.phase !==
+                                phaseName
+                            ) {
+                                return false;
+                            }
+
+
+                            if (
+                                phaseFilter !==
+                                    "all" &&
+                                item.phase !==
+                                    phaseFilter
+                            ) {
+                                return false;
+                            }
+
+
+                            if (
+                                typeFilter !==
+                                    "all" &&
+                                item.type !==
+                                    typeFilter
+                            ) {
+                                return false;
+                            }
+
+
+                            const id =
+                                getID(item);
+
+
+                            if (
+                                watchFilter ===
+                                    "watched" &&
+                                !watched[id]
+                            ) {
+                                return false;
+                            }
+
+
+                            if (
+                                watchFilter ===
+                                    "unwatched" &&
+                                watched[id]
+                            ) {
+                                return false;
+                            }
+
+
+                            if (
+                                searchValue
+                            ) {
+
+                                const text =
+                                    `${item.title} ${item.category} ${item.phase}`
+                                        .toLowerCase();
+
+
+                                if (
+                                    !text.includes(
+                                        searchValue
+                                    )
+                                ) {
+                                    return false;
+                                }
+
+                            }
+
+
+                            return true;
+
+                        }
+                    );
+
+
+                if (
+                    phaseItems.length === 0
+                ) {
+                    return;
+                }
+
+
+                visibleItems +=
+                    phaseItems.length;
+
+
+                /*
+                ==================================
+                PHASE CONTAINER
+                ==================================
+                */
+
+                const phase =
+                    document.createElement(
+                        "section"
+                    );
+
+
+                phase.className =
+                    "phase";
+
+
+                const totalInPhase =
+                    titles.filter(
+                        item =>
+                            item.phase ===
+                            phaseName
+                    );
+
+
+                const phaseWatched =
+                    totalInPhase.filter(
+                        item =>
+                            watched[
+                                getID(item)
+                            ]
+                    ).length;
+
+
+                phase.innerHTML = `
+
+                    <div class="phase-header">
+
+                        <div>
+
+                            <div class="phase-number">
+                                Marvel Watchlist
+                            </div>
+
+                            <h2>
+                                ${escapeHTML(
+                                    phaseName
+                                )}
+                            </h2>
+
+                        </div>
+
+
+                        <div class="phase-count">
+
+                            ${phaseWatched}
+                            /
+                            ${totalInPhase.length}
+                            watched
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                /*
+                ==================================
+                GROUP BY CATEGORY
+                ==================================
+                */
+
+                const categories = [
+                    ...new Set(
+                        phaseItems.map(
+                            item =>
+                                item.category
+                        )
+                    )
+                ];
+
+
+                categories.forEach(
+                    categoryName => {
+
+                        const categoryItems =
+                            phaseItems.filter(
+                                item =>
+                                    item.category ===
+                                    categoryName
+                            );
+
+
+                        const category =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        category.className =
+                            "category";
+
+
+                        category.innerHTML = `
+
+                            <div class="category-header">
+
+                                <h3>
+                                    ${escapeHTML(
+                                        categoryName
+                                    )}
+                                </h3>
+
+                                <div
+                                    class="category-line"
+                                ></div>
+
+                            </div>
+
+                            <div
+                                class="watch-grid"
+                            ></div>
+
+                        `;
+
+
+                        const grid =
+                            category.querySelector(
+                                ".watch-grid"
+                            );
+
+
+                        categoryItems.forEach(
+                            item => {
+
+                                const id =
+                                    getID(item);
+
+
+                                const card =
+                                    document.createElement(
+                                        "div"
+                                    );
+
+
+                                card.className =
+                                    "watch-item" +
+                                    (
+                                        watched[id]
+                                            ? " watched"
+                                            : ""
+                                    );
+
+
+                                card.innerHTML = `
+
+                                    <div
+                                        class="checkbox"
+                                    ></div>
+
+
+                                    <div
+                                        class="item-info"
+                                    >
+
+                                        <div
+                                            class="title-name"
+                                        >
+                                            ${escapeHTML(
+                                                item.title
+                                            )}
+                                        </div>
+
+
+                                        <div
+                                            class="item-meta"
+                                        >
+
+                                            <span
+                                                class="year"
+                                            >
+                                                ${escapeHTML(
+                                                    item.year ||
+                                                    "—"
+                                                )}
+                                            </span>
+
+                                            ${typeBadge(
+                                                item
+                                            )}
+
+                                        </div>
+
+                                    </div>
+
+                                `;
+
+
+                                card.addEventListener(
+                                    "click",
+                                    () =>
+                                        toggleWatched(
+                                            id
+                                        )
+                                );
+
+
+                                grid.appendChild(
+                                    card
+                                );
+
+                            }
+                        );
+
+
+                        phase.appendChild(
+                            category
+                        );
+
+                    }
+                );
+
+
+                container.appendChild(
+                    phase
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "emptyState"
+        ).style.display =
+            visibleItems === 0
+                ? "block"
+                : "none";
+
+
+        updateProgress();
+
+    }
+
+
+    /*
+    =========================================================
+    UPDATE PROGRESS
+    =========================================================
+    */
+
+    function updateProgress() {
+
+        const total =
+            titles.length;
+
+
+        const completed =
+            titles.filter(
+                item =>
+                    watched[
+                        getID(item)
+                    ]
+            ).length;
+
+
+        const remaining =
+            total - completed;
+
+
+        const percentage =
+            total === 0
+                ? 0
+                : Math.round(
+                    (
+                        completed /
+                        total
+                    ) * 100
+                );
+
+
+        document.getElementById(
+            "progressText"
+        ).textContent =
+            `${completed} / ${total} watched • ${percentage}%`;
+
+
+        document.getElementById(
+            "progressBar"
+        ).style.width =
+            `${percentage}%`;
+
+
+        document.getElementById(
+            "totalCount"
+        ).textContent =
+            total;
+
+
+        document.getElementById(
+            "watchedCount"
+        ).textContent =
+            completed;
+
+
+        document.getElementById(
+            "remainingCount"
+        ).textContent =
+            remaining;
+
+
+        document.getElementById(
+            "percentageCount"
+        ).textContent =
+            `${percentage}%`;
+
+
+        document.getElementById(
+            "completeMessage"
+        ).style.display =
+            total > 0 &&
+            completed === total
+
+                ? "block"
+
+                : "none";
+
+    }
+
+
+    /*
+    =========================================================
+    CHECK ALL
+    =========================================================
+    */
+
+    function markAllWatched() {
+
+        titles.forEach(
+            item => {
+
+                watched[
+                    getID(item)
+                ] = true;
+
+            }
+        );
+
+
+        saveData();
+
+        render();
+
+    }
+
+
+    /*
+    =========================================================
+    RESET WATCH HISTORY
+    =========================================================
+    */
+
+    function resetWatchlist() {
+
+        const confirmed =
+            confirm(
+                "Reset all watched progress?"
+            );
+
+
+        if (
+            !confirmed
+        ) {
+            return;
+        }
+
+
+        watched = {};
+
+
+        saveData();
+
+        render();
+
+    }
+
+
+    /*
+    =========================================================
+    ADD CUSTOM MOVIE / SHOW
+    =========================================================
+    */
+
+    function addTitle() {
+
+        const titleInput =
+            document.getElementById(
+                "newTitle"
+            );
+
+
+        const yearInput =
+            document.getElementById(
+                "newYear"
+            );
+
+
+        const type =
+            document.getElementById(
+                "newType"
+            ).value;
+
+
+        const phase =
+            document.getElementById(
+                "newPhase"
+            ).value;
+
+
+        const title =
+            titleInput.value.trim();
+
+
+        const year =
+            yearInput.value.trim();
+
+
+        if (
+            !title
+        ) {
+
+            alert(
+                "Enter a movie or TV show."
+            );
+
+            return;
+
+        }
+
+
+        titles.push({
+
+            title:
+                title,
+
+            year:
+                year || "—",
+
+            type:
+                type,
+
+            phase:
+                phase,
+
+            category:
+                "Custom"
+
+        });
+
+
+        titleInput.value =
+            "";
+
+
+        yearInput.value =
+            "";
+
+
+        saveData();
+
+        render();
+
+    }
+
+
+    /*
+    =========================================================
+    ESCAPE HTML
+    =========================================================
+    */
+
+    function escapeHTML(value) {
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.textContent =
+            String(value);
+
+
+        return div.innerHTML;
+
+    }
+
+
+    /*
+    =========================================================
+    FILTER EVENTS
+    =========================================================
+    */
+
+    document
+        .getElementById(
+            "search"
+        )
+        .addEventListener(
+            "input",
+            render
+        );
+
+
+    document
+        .getElementById(
+            "phaseFilter"
+        )
+        .addEventListener(
+            "change",
+            render
+        );
+
+
+    document
+        .getElementById(
+            "typeFilter"
+        )
+        .addEventListener(
+            "change",
+            render
+        );
+
+
+    document
+        .getElementById(
+            "watchFilter"
+        )
+        .addEventListener(
+            "change",
+            render
+        );
+
+
+    document
+        .getElementById(
+            "newTitle"
+        )
+        .addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.key ===
+                    "Enter"
+                ) {
+                    addTitle();
+                }
+
+            }
+        );
+
+
+    /*
+    =========================================================
+    INITIAL LOAD
+    =========================================================
+    */
+
+    render();
+
+</script>
+
+</body>
+</html>
